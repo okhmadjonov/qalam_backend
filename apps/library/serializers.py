@@ -55,7 +55,7 @@ class PublicationListSerializer(serializers.ModelSerializer):
         fields = (
             "id", "type", "type_display", "title", "cover", "authors", "category",
             "language", "published_year", "file_format", "file_size",
-            "views_count", "downloads_count", "created_at",
+            "views_count", "downloads_count", "is_published", "created_at",
         )
 
 
@@ -66,7 +66,7 @@ class PublicationDetailSerializer(PublicationListSerializer):
 
     class Meta(PublicationListSerializer.Meta):
         fields = PublicationListSerializer.Meta.fields + (
-            "description", "publisher", "pages", "is_published", "updated_at",
+            "description", "publisher", "pages", "updated_at",
             "download_status",
         )
 
